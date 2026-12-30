@@ -2100,9 +2100,11 @@ function setOwlMood(mood, silentBubble) {
   const bubble = document.getElementById('owl-bubble');
   const phrases = OWL_PHRASES[mood];
   const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-  if (bubble && !silentBubble) {
+  if (bubble && !silentBubble && state.soundOn === false) {
     bubble.textContent = phrase;
     bubble.classList.add('show');
+  } else if (bubble) {
+    bubble.classList.remove('show');
   }
   if (!silentBubble) speakEty(phrase, mood === 'happy');
   clearTimeout(owlTimer);
@@ -3228,8 +3230,7 @@ function toggleSound() {
   saveState();
   updateSoundBtn();
   updateSettingsUI();
-  if (state.soundOn) speakEty('¡Hola! Soy Ety.', true);
-  else try { speechSynthesis.cancel(); } catch (e) {}
+  if (!state.soundOn) try { speechSynthesis.cancel(); } catch (e) {}
 }
 function updateSoundBtn() {
   const b = document.getElementById('sound-btn');
