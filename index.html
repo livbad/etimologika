@@ -1226,6 +1226,18 @@ body::before {
   opacity: 0; transform: scale(0.8); transition: all 0.25s; box-shadow: var(--shadow2);
 }
 .owl-bubble.show { opacity: 1; transform: scale(1); }
+.home-header { position: relative; z-index: 170; }
+.ety-home-wrap { position: relative; flex: none; }
+.ety-greeting-bubble {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 160;
+  width: max-content; max-width: min(260px, 72vw); white-space: normal;
+  background: var(--card2); border: 1px solid var(--border2); color: var(--text);
+  font-size: 13px; font-weight: 700; line-height: 1.35; padding: 7px 12px;
+  border-radius: 4px 14px 14px 14px; opacity: 0; transform: scale(0.8);
+  transform-origin: top left; transition: all 0.25s; box-shadow: var(--shadow2);
+  pointer-events: none;
+}
+.ety-greeting-bubble.show { opacity: 1; transform: scale(1); }
 @media (min-width: 480px) {
   .owl-companion { right: calc(50% - 226px); }
 }
@@ -1406,6 +1418,63 @@ html, body { overflow-x: hidden; }
 .games-ety{width:68px;height:68px;flex:0 0 68px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 32%,#a594ff,#5b4fd4 72%);border:2px solid rgba(245,200,66,.55);box-shadow:var(--glow)}
 .games-ety .ety3d{width:100%;height:100%}
 .games-ety .ety-img{object-fit:cover;object-position:50% 18%;transform:scale(1.12)}
+
+/* ── Ety vivo: respiración, balanceo y poses suaves ── */
+.ety3d{
+  transform-origin:50% 88%;
+  animation:etyAlive 5.8s cubic-bezier(.45,0,.55,1) infinite;
+  will-change:transform;
+}
+.ety3d .ety-img{
+  transform-origin:50% 38%;
+  transition:opacity .34s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.34,1.25,.64,1);
+  will-change:opacity,transform;
+}
+.ety3d .ety-idle{animation:etyHead 7.6s cubic-bezier(.45,0,.55,1) infinite}
+.games-ety .ety-idle{animation-name:etyHeadZoom}
+.ety3d .ety-happy,.ety3d .ety-sad{transform:scale(.985) translateY(1.2%)}
+.ety3d.mood-happy .ety-happy,.ety3d.mood-sad .ety-sad{transform:scale(1) translateY(0)}
+.games-ety .ety-happy,.games-ety .ety-sad{transform:scale(1.12) translateY(1.2%)}
+.games-ety .ety3d.mood-happy .ety-happy,.games-ety .ety3d.mood-sad .ety-sad{transform:scale(1.12) translateY(0)}
+.ety3d.mood-happy{animation:etyCelebrateSoft 1.15s cubic-bezier(.34,1.28,.64,1) 2}
+.ety3d.mood-sad{animation:etySadSoft .75s cubic-bezier(.4,0,.2,1) both}
+.ety3d.talking:not(.mood-happy):not(.mood-sad){animation:etyTalkNod .46s cubic-bezier(.45,0,.55,1) infinite alternate}
+.ety3d .ety-talk{transition-duration:.11s,.35s}
+@keyframes etyAlive{
+  0%,100%{transform:translateY(0) rotate(-.55deg) scale(1,1)}
+  28%{transform:translateY(-1.15%) rotate(.25deg) scale(1.008,1.016)}
+  52%{transform:translateY(-1.65%) rotate(.7deg) scale(1.012,1.02)}
+  76%{transform:translateY(-.55%) rotate(-.15deg) scale(1.004,1.008)}
+}
+@keyframes etyHead{
+  0%,100%{transform:translateX(0) rotate(-.7deg)}
+  34%{transform:translateX(.7%) rotate(.45deg)}
+  67%{transform:translateX(-.45%) rotate(.9deg)}
+}
+@keyframes etyHeadZoom{
+  0%,100%{transform:scale(1.12) translateX(0) rotate(-.7deg)}
+  34%{transform:scale(1.12) translateX(.7%) rotate(.45deg)}
+  67%{transform:scale(1.12) translateX(-.45%) rotate(.9deg)}
+}
+@keyframes etyCelebrateSoft{
+  0%,100%{transform:translateY(0) rotate(0) scale(1)}
+  32%{transform:translateY(-9%) rotate(-3.5deg) scale(1.025)}
+  58%{transform:translateY(-1%) rotate(2.5deg) scale(.995)}
+  80%{transform:translateY(-5.5%) rotate(-1.5deg) scale(1.012)}
+}
+@keyframes etySadSoft{
+  0%{transform:translateY(0) rotate(0) scale(1)}
+  100%{transform:translateY(2.6%) rotate(-1.8deg) scale(.992)}
+}
+@keyframes etyTalkNod{
+  from{transform:translateY(-.4%) rotate(-.45deg) scale(1.004)}
+  to{transform:translateY(-1.35%) rotate(.55deg) scale(1.012)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ety3d,.ety3d .ety-img{animation:none!important;transition:none!important;will-change:auto}
+  .ety3d.mood-sad{transform:none}
+}
+
 .theme-state{font-weight:800;color:var(--gold)}
 @media(max-width:520px){.install-card{align-items:center}.install-btn{padding:7px 11px}}
 @media(min-width:900px){
@@ -1459,7 +1528,7 @@ html, body { overflow-x: hidden; }
 <div id="screen-home" class="screen active">
   <div class="home-header">
     <div class="home-brand">
-      <div class="owl-logo owl-slot" role="button" tabindex="0" aria-label="Ety, toca para que salude" onclick="etySaluda()" onkeydown="if(event.key==='Enter'){etySaluda()}"></div>
+      <div class="ety-home-wrap"><div class="owl-logo owl-slot" role="button" tabindex="0" aria-label="Ety, toca para que salude" onclick="etySaluda()" onkeydown="if(event.key==='Enter'){etySaluda()}"></div><div class="ety-greeting-bubble" id="ety-greeting-bubble" role="status"></div></div>
       <div>
         <div class="home-logo">Etimologika</div>
         <div class="home-tagline">El origen de las palabras · con <span class="ety-name">Ety</span></div>
@@ -1822,10 +1891,10 @@ html, body { overflow-x: hidden; }
   <div class="settings-list">
     <div class="setting-row">
       <div class="setting-info">
-        <div class="setting-name">🔊 Voz de Ety</div>
-        <div class="setting-desc">El zorro habla al acertar, al fallar y al saludarte.</div>
+        <div class="setting-name" id="sound-name">🔊 Voz de Ety: activada</div>
+        <div class="setting-desc" id="sound-desc">El zorro habla al acertar, al fallar y al saludarte.</div>
       </div>
-      <button class="switch" id="sound-switch" role="switch" aria-checked="true" onclick="toggleSound()"><span></span></button>
+      <button class="switch" id="sound-switch" role="switch" aria-checked="true" aria-label="Apagar la voz de Ety" onclick="toggleSound()"><span></span></button>
     </div>
     <div class="setting-row">
       <div class="setting-info">
@@ -2022,7 +2091,7 @@ const OWL_PHRASES = {
   sad: ['¡Casi! 🙈', 'Uy… esa no.', '¡La próxima!', 'No pasa nada.', '¡A repasar!'],
 };
 let owlTimer = null;
-function setOwlMood(mood) {
+function setOwlMood(mood, silentBubble) {
   document.querySelectorAll('.owl').forEach(o => {
     o.classList.remove('mood-happy', 'mood-sad');
     void o.getBoundingClientRect(); // reinicia la animación
@@ -2031,11 +2100,11 @@ function setOwlMood(mood) {
   const bubble = document.getElementById('owl-bubble');
   const phrases = OWL_PHRASES[mood];
   const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-  if (bubble) {
-    bubble.textContent = 'Ety: ' + phrase;
+  if (bubble && !silentBubble) {
+    bubble.textContent = phrase;
     bubble.classList.add('show');
   }
-  speakEty(phrase, mood === 'happy');
+  if (!silentBubble) speakEty(phrase, mood === 'happy');
   clearTimeout(owlTimer);
   owlTimer = setTimeout(() => {
     document.querySelectorAll('.owl').forEach(o => o.classList.remove('mood-happy', 'mood-sad'));
@@ -2800,7 +2869,7 @@ function editPlayerName() {
   if (name && name.trim()) {
     state.playerName = name.trim().slice(0, 24);
     saveState(); updateProfile();
-    speakEty('¡Hola! Soy Ety, tu zorro de las palabras.', true);
+    showToast('Nombre actualizado');
   }
 }
 function openCollectionWord(word) {
@@ -2830,8 +2899,16 @@ function toggleTheme() {
 }
 function updateSettingsUI() {
   const ss = document.getElementById('sound-switch');
-  if (ss) { ss.classList.toggle('on', state.soundOn !== false);
-            ss.setAttribute('aria-checked', state.soundOn !== false); }
+  const soundOn = state.soundOn !== false;
+  if (ss) { ss.classList.toggle('on', soundOn);
+            ss.setAttribute('aria-checked', soundOn);
+            ss.setAttribute('aria-label', soundOn ? 'Apagar la voz de Ety' : 'Activar la voz de Ety'); }
+  const sn = document.getElementById('sound-name');
+  const sd = document.getElementById('sound-desc');
+  if (sn) sn.textContent = soundOn ? '🔊 Voz de Ety: activada' : '🔇 Voz de Ety: apagada';
+  if (sd) sd.textContent = soundOn
+    ? 'El zorro habla al acertar, al fallar y al saludarte.'
+    : 'El zorro no habla. Toca el interruptor para activar su voz.';
   const ts = document.getElementById('theme-switch');
   const light = state.theme === 'light';
   if (ts) { ts.classList.toggle('on', light);
@@ -3065,17 +3142,20 @@ function startLipSync(audio) {
   stopLipSync();
   const frames = document.querySelectorAll('.ety3d');
   let open = false;
-  lipTimer = setInterval(() => {
+  const flap = () => {
+    // Ritmo irregular y breve: la boca no parece un metrónomo.
     open = !open;
     frames.forEach(f => f.classList.toggle('talking', open));
-  }, 150);
+    lipTimer = setTimeout(flap, open ? 125 + Math.random() * 65 : 105 + Math.random() * 75);
+  };
+  flap();
   const stop = () => stopLipSync();
-  audio.addEventListener('ended', stop);
-  audio.addEventListener('pause', stop);
+  audio.addEventListener('ended', stop, { once: true });
+  audio.addEventListener('pause', stop, { once: true });
   setTimeout(stop, 6000);
 }
 function stopLipSync() {
-  if (lipTimer) { clearInterval(lipTimer); lipTimer = null; }
+  if (lipTimer) { clearTimeout(lipTimer); lipTimer = null; }
   document.querySelectorAll('.ety3d').forEach(f => f.classList.remove('talking'));
 }
 function speakEty(text, happy) {
@@ -3113,14 +3193,30 @@ function speakEty(text, happy) {
     setTimeout(() => { if (!started && !speechSynthesis.speaking) etyHoot(happy !== false); }, 600);
   } catch (e) { etyHoot(happy !== false); }
 }
+let etyGreetingTimer = null;
+function showEtyGreetingBubble(text) {
+  const b = document.getElementById('ety-greeting-bubble');
+  if (!b) return;
+  b.textContent = text;
+  b.classList.add('show');
+  clearTimeout(etyGreetingTimer);
+  etyGreetingTimer = setTimeout(() => b.classList.remove('show'), 3500);
+}
+function hideEtyGreetingBubble() {
+  const b = document.getElementById('ety-greeting-bubble');
+  if (b) b.classList.remove('show');
+  clearTimeout(etyGreetingTimer);
+}
 function etySaluda() {
+  const saludo = '¡Hola! Soy Ety, tu zorro de las palabras.';
   if (state.soundOn === false) {
-    setOwlMood('happy');
-    showToast('🔇 La voz de Ety está silenciada. Actívala con el botón 🔊.');
+    setOwlMood('happy', true);
+    showEtyGreetingBubble(saludo);
     return;
   }
+  hideEtyGreetingBubble();
   setOwlMood('happy');
-  speakEty('¡Hola! Soy Ety, tu zorro de las palabras.', true);
+  speakEty(saludo, true);
 }
 // Desbloqueo de audio al primer toque (requisito de Android/Chrome)
 document.addEventListener('pointerdown', function unlockAudio() {
@@ -3385,7 +3481,7 @@ function setupInstallCard() {
   if (isAndroid || isIOS) {
     setTimeout(() => {
       if (!deferredInstallPrompt && !isStandaloneApp()) {
-        btn.textContent = 'Añadir a pantalla de inicio';
+        btn.textContent = 'Instalar';
         card.classList.add('show');
       }
     }, 1600);
