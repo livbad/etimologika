@@ -2155,6 +2155,43 @@ function originChain(entry) {
     .map(l => `<span class="lang-badge">${escapeHtml(l)}</span>`)
     .join('<span class="lang-arrow">→</span>');
 }
+
+async function shareDailyCard() {
+  const total = quizEntries.length, ok = quizSessionCorrect;
+  const squares = quizResults.map(r => r ? '🟩' : '🟥').join('');
+  const text = `🦊 Etimologika · Reto de hoy: ${ok}/${total} ${squares} +${quizSessionXP} XP. ¿De qué lengua viene cada palabra? https://livbad.github.io/etimologika/`;
+  try {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0,0,1080,1080);
+    g.addColorStop(0,'#241b4d'); g.addColorStop(1,'#141126');
+    x.fillStyle = g; x.fillRect(0,0,1080,1080);
+    x.textAlign = 'center';
+    x.fillStyle = '#f5c842'; x.font = '800 64px Georgia, serif';
+    x.fillText('Etimologika', 540, 130);
+    x.fillStyle = '#f2eefc'; x.font = '600 44px sans-serif';
+    x.fillText('Reto de hoy', 540, 205);
+    const img = document.querySelector('.ety3d img.ety-idle');
+    if (img) { await img.decode().catch(()=>{}); x.drawImage(img, 340, 240, 400, 400); }
+    x.font = '90px sans-serif';
+    x.fillText(squares, 540, 760);
+    x.fillStyle = '#f2eefc'; x.font = '800 72px sans-serif';
+    x.fillText(`${ok}/${total} aciertos · +${quizSessionXP} XP`, 540, 870);
+    x.fillStyle = '#a99bff'; x.font = '600 40px sans-serif';
+    x.fillText('¿De qué lengua viene cada palabra?', 540, 945);
+    x.fillText('livbad.github.io/etimologika', 540, 1010);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const file = new File([blob], 'etimologika-reto.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: 'Etimologika', text, files: [file] });
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'etimologika-reto.png'; a.click();
+    showToast('🖼️ Tarjeta descargada. Compártela donde quieras.');
+  } catch (e) { shareResult(text); }
+}
+
 async function shareResult(text) {
   try {
     if (navigator.share) { await navigator.share({ title: 'Etimologika', text }); return; }
@@ -2468,6 +2505,7 @@ let quizIndex = 0;
 let quizAnswered = false;
 let quizSessionXP = 0;
 let quizSessionCorrect = 0;
+let quizResults = [];
 let quizActive = false;
 let quizAreaTemplate = null;
 let quizSessionId = 0;
@@ -2513,6 +2551,7 @@ async function startQuiz(force = true, presetEntries = null) {
   quizIndex = 0;
   quizSessionXP = 0;
   quizSessionCorrect = 0;
+  quizResults = [];
   quizActive = true;
   state.sessions++;
   document.getElementById('quiz-xp').textContent = 0;
@@ -2577,6 +2616,7 @@ function quizAnswer(el, chosen, correct) {
   const isCorrect = chosen === correct;
   const word = quizEntries[quizIndex]?.palabra;
   if (isCorrect) forgetMiss(word); else rememberMiss(quizEntries[quizIndex]);
+  quizResults.push(isCorrect);
   setOwlMood(isCorrect ? 'happy' : 'sad');
   const alreadyRewarded = word && state.quizRewardedWords[word];
   if (isCorrect && word) state.quizRewardedWords[word] = true;
@@ -2653,7 +2693,7 @@ function endQuizSession() {
       <button class="btn-action btn-reveal" onclick="${dailyMode ? "showScreen('home')" : 'startQuiz()'}" style="max-width:280px;margin:0 auto 10px">
         ${dailyMode ? 'Volver al inicio' : 'Otro quiz'}
       </button>
-      <button class="btn-def" style="max-width:280px;margin:0 auto" onclick="shareResult('🦊 Etimologika${dailyMode ? ' · Reto de hoy' : ''}: ${quizSessionCorrect}/${quizEntries.length} aciertos y +${quizSessionXP} XP. ¿De qué lengua viene cada palabra?')">
+      <button class="btn-def" style="max-width:280px;margin:0 auto" onclick="${dailyMode ? 'shareDailyCard()' : `shareResult('🦊 Etimologika: ${quizSessionCorrect}/${quizEntries.length} aciertos y +${quizSessionXP} XP. ¿De qué lengua viene cada palabra?')`}">
         Compartir resultado
       </button>
     </div>`;
