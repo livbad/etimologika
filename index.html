@@ -1346,8 +1346,10 @@ body.light::before { opacity: 0.15; }
 #screen-games, #screen-profile, #screen-settings { padding-bottom: 96px; }
 #screen-games .home-modes { padding-bottom: 8px; }
 
-/* Footer pegado a la barra inferior, sin hueco */
-#screen-home .app-footer { margin: 20px 20px 70px; padding-bottom: 0; }
+/* Footer pegado a la barra inferior, sin hueco: solo 12px de aire sobre la navegación */
+#screen-home { padding-bottom: 0; }
+#screen-home .explore-home { margin-bottom: 20px; }
+#screen-home .app-footer { margin: auto 20px calc(69px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0; }
 
 .pencil-icon { font-size: 0.5em; vertical-align: super; }
 .profile-avatar { cursor: pointer; overflow: hidden; }
@@ -1389,6 +1391,49 @@ html, body { overflow-x: hidden; }
 .ety3d.talking .ety-talk { opacity: 1; }
 .ety3d.talking .ety-idle { opacity: 0; }
 .ety3d.mood-happy.talking .ety-talk, .ety3d.mood-sad.talking .ety-talk { opacity: 0; }
+
+/* ── v2: instalación, Ety en Jugar, escritorio ── */
+.install-card{display:none;width:fit-content;max-width:calc(100% - 40px);justify-self:start;align-self:flex-start;margin:10px 20px 0;padding:7px 9px;border-radius:13px;background:linear-gradient(135deg,rgba(245,200,66,.18),rgba(124,106,247,.20));border:1px solid rgba(245,200,66,.45);align-items:center;gap:8px}
+.install-card.show{display:flex}
+.install-icon{width:30px;height:30px;border-radius:9px;flex:0 0 30px;display:grid;place-items:center;font-size:15px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#17122b}
+.install-info{flex:0 1 auto;min-width:0}
+.install-title{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;line-height:1.15}
+.install-desc{color:var(--text2);font-size:12px;line-height:1.25;margin-top:0}
+.install-btn{flex:0 0 auto;border:0;border-radius:9px;padding:8px 10px;min-height:40px;background:var(--gold);color:#231a02;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;cursor:pointer}
+.install-help{display:none;margin:10px 20px 0;color:var(--text2);font-size:13.5px;line-height:1.5}
+.install-help.show{display:block}
+#screen-games .screen-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.games-ety{width:68px;height:68px;flex:0 0 68px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 32%,#a594ff,#5b4fd4 72%);border:2px solid rgba(245,200,66,.55);box-shadow:var(--glow)}
+.games-ety .ety3d{width:100%;height:100%}
+.games-ety .ety-img{object-fit:cover;object-position:50% 18%;transform:scale(1.12)}
+.theme-state{font-weight:800;color:var(--gold)}
+@media(max-width:520px){.install-card{align-items:center}.install-btn{padding:8px 9px}}
+@media(min-width:900px){
+ .desktop-aside{display:none!important}
+ .screen{max-width:1120px;margin:0 auto;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+ #screen-flashcard,#screen-quiz,#screen-arcade,#screen-explore{max-width:680px}
+ .nav-bar{max-width:720px;left:50%;transform:translateX(-50%);border-radius:22px 22px 0 0}
+ .owl-companion{right:calc(50% - 520px)}
+ #screen-home.active{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto 1fr;align-content:start;column-gap:22px;padding:0 34px 0}
+ #screen-home .app-footer{grid-row:6}
+ #screen-home .home-header{grid-column:1/-1;padding:52px 0 6px}
+ #screen-home .home-brand{justify-content:flex-start}
+ #screen-home .owl-logo{width:72px;height:72px}
+ #screen-home .home-logo{font-size:52px}
+ #screen-home .home-tagline{font-size:15px}
+ #screen-home .install-card{grid-column:1/-1;justify-self:start;margin-left:0;margin-right:0;width:fit-content;max-width:100%}#screen-home .install-help,#screen-home .app-footer{grid-column:1/-1;margin-left:0;margin-right:0}
+ #screen-home .intro-card,#screen-home .how-card{margin:22px 0 0}
+ #screen-home .explore-home{grid-column:1/-1;margin-bottom:20px}
+ .screen-header{padding:42px 34px 8px}
+ .screen-title{font-size:40px}
+ #screen-games .daily-card{margin:24px 34px 0;padding:28px}
+ #screen-games .home-modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px 34px 8px}
+ #screen-games .mode-card{padding:26px}
+ #screen-games .mode-desc{font-size:14px}
+ #screen-profile>*{max-width:900px;width:100%;margin-left:auto;margin-right:auto}
+ #screen-settings .settings-list{max-width:860px;width:calc(100% - 68px);margin:24px auto 0}
+ .detail-sheet{max-width:640px}
+}
 </style>
 </head>
 <body>
@@ -1421,6 +1466,16 @@ html, body { overflow-x: hidden; }
     </div>
   </div>
 
+
+  <section class="install-card" id="install-card" aria-label="Instalar Etimologika">
+    <div class="install-icon" aria-hidden="true">⬇</div>
+    <div class="install-info">
+      <div class="install-title">Lleva Etimologika contigo</div>
+      <div class="install-desc" id="install-desc">Juega como una app, también sin conexión.</div>
+    </div>
+    <button class="install-btn" id="install-btn" type="button">Instalar la app</button>
+  </section>
+  <p class="install-help" id="install-help"></p>
   <section class="intro-card">
     <h1 class="intro-title">¿Qué es la etimología?</h1>
     <p>Es la ciencia que estudia el <strong>origen de las palabras</strong>: de qué lengua vienen, cómo viajaron hasta el español y cómo cambió su significado por el camino.</p>
@@ -1466,6 +1521,7 @@ html, body { overflow-x: hidden; }
       <div class="screen-title">Jugar</div>
       <div class="screen-subtitle">Cuatro modos, un mismo origen</div>
     </div>
+    <div class="games-ety owl-slot" role="img" aria-label="Ety, el zorro de Etimologika"></div>
   </div>
   <div class="daily-card" id="daily-card" onclick="startDaily()">
     <div class="daily-eyebrow" id="daily-eyebrow">Reto de hoy</div>
@@ -1772,10 +1828,10 @@ html, body { overflow-x: hidden; }
     </div>
     <div class="setting-row">
       <div class="setting-info">
-        <div class="setting-name">Modo</div>
-        <div class="setting-desc">Cambia entre claro y oscuro.</div>
+        <div class="setting-name" id="theme-name">🌙 Modo oscuro</div>
+        <div class="setting-desc" id="theme-desc">Ahora estás en <span class="theme-state">modo oscuro</span>. Toca el interruptor para pasar al modo claro.</div>
       </div>
-      <button class="switch" id="theme-switch" role="switch" aria-checked="false" onclick="toggleTheme()"><span></span></button>
+      <button class="switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Activar modo claro" onclick="toggleTheme()"><span></span></button>
     </div>
     <div class="setting-row">
       <div class="setting-info">
@@ -2776,8 +2832,16 @@ function updateSettingsUI() {
   if (ss) { ss.classList.toggle('on', state.soundOn !== false);
             ss.setAttribute('aria-checked', state.soundOn !== false); }
   const ts = document.getElementById('theme-switch');
-  if (ts) { ts.classList.toggle('on', state.theme === 'light');
-            ts.setAttribute('aria-checked', state.theme === 'light'); }
+  const light = state.theme === 'light';
+  if (ts) { ts.classList.toggle('on', light);
+            ts.setAttribute('aria-checked', light);
+            ts.setAttribute('aria-label', light ? 'Activar modo oscuro' : 'Activar modo claro'); }
+  const tn = document.getElementById('theme-name');
+  const td = document.getElementById('theme-desc');
+  if (tn) tn.textContent = light ? '☀️ Modo claro' : '🌙 Modo oscuro';
+  if (td) td.innerHTML = light
+    ? 'Ahora estás en <span class="theme-state">modo claro</span>. Toca el interruptor para pasar al modo oscuro.'
+    : 'Ahora estás en <span class="theme-state">modo oscuro</span>. Toca el interruptor para pasar al modo claro.';
 }
 let homeSearchTimeout = null;
 function onHomeSearch(val) {
@@ -3277,6 +3341,56 @@ updateHomeStats();
 checkAchievements();
 
 
+
+/* ── Instalación PWA ── */
+let deferredInstallPrompt = null;
+function isStandaloneApp() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function setupInstallCard() {
+  const card = document.getElementById('install-card');
+  const btn = document.getElementById('install-btn');
+  const help = document.getElementById('install-help');
+  if (!card || !btn || isStandaloneApp()) return;
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    btn.textContent = 'Instalar la app';
+    card.classList.add('show');
+    help.classList.remove('show');
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    card.classList.remove('show');
+    help.classList.remove('show');
+    showToast('Etimologika instalada. ¡A jugar!');
+  });
+  btn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+      deferredInstallPrompt = null;
+      if (choice && choice.outcome === 'accepted') card.classList.remove('show');
+      return;
+    }
+    help.textContent = isIOS
+      ? 'En iPhone: toca Compartir y después «Añadir a pantalla de inicio».'
+      : 'En Android: abre el menú ⋮ de Chrome y toca «Añadir a pantalla de inicio» o «Instalar aplicación».';
+    help.classList.add('show');
+  });
+  if (isAndroid || isIOS) {
+    setTimeout(() => {
+      if (!deferredInstallPrompt && !isStandaloneApp()) {
+        btn.textContent = 'Añadir a pantalla de inicio';
+        card.classList.add('show');
+      }
+    }, 1600);
+  }
+}
+setupInstallCard();
 </script>
 </body>
 </html>
